@@ -1,0 +1,141 @@
+:root {
+  --color-bg: #262c33;
+  --color-bg-light: #3e6182;
+  --color-text: rgb(162, 215, 255);
+  --color-text-light: #ffffff;
+  --color-border: #62818a;
+  --color-highlight: #54b9de;
+}
+
+*,
+::after,
+::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+body {
+  background-color: var(--color-bg);
+}
+
+.container {
+  box-shadow: 0 0 100px black;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  position: relative;
+  height: 12rem;
+  background-color: var(--color-highlight);
+
+  canvas {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .header-img {
+    box-shadow: 0 0 10px black;
+    cursor: pointer;
+    width: 15rem;
+    height: 15rem;
+    object-fit: contain;
+    transform: translateX(-50%);
+    left: 50%;
+    bottom: -50%;
+    position: absolute;
+    border-radius: 50%;
+    transition: 0.2s ease;
+    background-color: white;
+
+    &:hover {
+      transform: translateX(-50%) scale(1.1);
+    }
+
+    &:active {
+      transform: translateX(-50%) scale(0.9);
+    }
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: translateX(-50%) rotateZ(0deg);
+  }
+  to {
+    transform: translateX(-50%) rotateZ(360deg);
+  }
+}
+
+main {
+  background-color: var(--color-bg-light);
+  box-shadow: 0 0 10px black inset;
+
+  flex: 1;
+  padding: 8rem 0;
+  display: flex;
+  gap: 2rem;
+  flex-direction: column;
+  align-items: center;
+  padding-left: 2rem;
+  padding-right: 2rem;
+
+  .change-text {
+    font-size: 2rem;
+    color: var(--color-text);
+    text-shadow: 1px 1px 1px rgb(0, 0, 0);
+    display: flex;
+    align-items: center;
+    height: 2rem;
+    padding: 2rem 3rem;
+    transition: 0.1s ease;
+
+    &:focus {
+      outline: 1px solid rgb(95, 170, 183);
+      box-shadow: 0 0 20px rgb(119, 212, 255);
+      border-radius: 10rem;
+      background-color: #a5ffff;
+      color: rgb(0, 189, 199);
+    }
+  }
+
+  .lorem-text {
+    color: var(--color-text-light);
+    font-size: 1.2rem;
+    text-align: justify;
+    text-shadow: 1px 1px 1px black;
+  }
+
+  .click-btn {
+    cursor: pointer;
+    width: 8rem;
+    height: 3rem;
+    border: none;
+    border-radius: 0.4rem;
+    transition: 0.2s ease;
+    border: 1px solid inherit;
+    transform-origin: bottom;
+    text-transform: uppercase;
+    background-color: #54c7de;
+
+    &:hover {
+      background-color: #92d7f7;
+    }
+
+    &.press {
+      background-color: inherit;
+      color: black;
+      border: 1px solid black;
+
+      &:hover {
+        color: white;
+        background-color: #235278;
+      }
+    }
+  }
+}
